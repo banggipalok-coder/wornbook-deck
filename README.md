@@ -40,7 +40,7 @@ The `?test=1` suite proves: the map has 15 rooms and reaches the boss; wear incr
 
 ## Run it
 
-- Play offline: open `game/index.html` in desktop Chrome (no network, no external assets; all art is CSS/emoji, all sound is synthesized WebAudio).
+- Play offline: open `game/index.html` in desktop Chrome (no network, no external assets; all art is CSS/SVG/emoji, all sound is synthesized WebAudio).
 - Or serve locally: `node serve.ts` → http://localhost:8080
 - Build the make.fun dossier: `mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts`
 
