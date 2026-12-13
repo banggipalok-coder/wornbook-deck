@@ -1,10 +1,12 @@
-# WORNBOOK — every card you play wears out: 24 cards, 9 enemies, 6 relics, 15 rooms, 1 boss
+# WORNBOOK v4 — every card you play wears out: 24 cards, 9 enemies, 6 relics, 15 rooms, 1 boss
 
 [![make.fun · best-roguelike-deckbuilder-game-20261212-1600](https://make.fun/badge/best-roguelike-deckbuilder-game-20261212-1600.svg)](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261212-1600?utm_source=github&utm_medium=readme&utm_campaign=best-roguelike-deckbuilder-game-20261212-1600)
 [![rank](https://make.fun/badge/best-roguelike-deckbuilder-game-20261212-1600/banggipalok-coder/wornbook-deck/rank.svg)](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261212-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-roguelike-deckbuilder-game-20261212-1600)
 [![reward](https://make.fun/badge/best-roguelike-deckbuilder-game-20261212-1600/banggipalok-coder/wornbook-deck/reward.svg)](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261212-1600?utm_source=github&utm_medium=readme&utm_campaign=best-roguelike-deckbuilder-game-20261212-1600)
 
 A roguelike deckbuilder built on one consequence law: **every card you play wears out.**
+
+**v4 changes:** the cover frame is now the boss climax — the Binder at Room 14/15 with a pulsing boss aura, a giant 19-damage intent, a 126px damage number, and the wear law in-frame three ways (FRAYED Final Chapter in hand, a red "Final Chapter FRAYED — half effect!" alarm toast, and the combat log). Both fighters render larger with bigger HP bars, intent badge, and wear pips; the toast moved into the arena's empty band so it never covers a face or an intent. Gameplay, balance, and the wear law are unchanged from v3, and the `?test=1` suite still passes in full.
 
 ## The law
 
@@ -49,11 +51,12 @@ The `?test=1` suite proves: the map has 15 rooms and reaches the boss; wear incr
 ```
 main.ts                  entry program: copies game/ + screenshots/ to out/, writes dossier.json
 serve.ts                 tiny local static server
+shots.ts                 headless screenshot tool: renders ?shot= states at 1280x800 to JPEG
 vendor/makefun-game.ts   make.fun game library (vendored unchanged)
 game/index.html          the whole game: engine, UI, audio, tests, staged screenshots (?shot=)
-screenshots/             01-cover (mid-combat) · 02-map · 03-campfire · 04-boss
+screenshots/             01-cover (boss climax) · 02-map · 03-campfire · 04-elite
 ```
 
-Screenshots are real renders of the game staged from seeded mid-run states via `?shot=cover|map|campfire|boss` — the same code paths a player reaches.
+Screenshots are real renders of the game staged from seeded mid-run states via `?shot=cover|map|campfire|elite|boss` — the same code paths a player reaches.
 
 All names, art, and sounds are original. MIT licensed — see `LICENSE`.
